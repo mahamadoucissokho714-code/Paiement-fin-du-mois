@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AEERTT — Élèves et Étudiants Ressortissants de Tambacounda à Thiès</title>
+  <meta name="description" content="Paiement des cotisations mensuelles de l'amicale des élèves et étudiants ressortissants de Tambacounda à Thiès.">
+  <style>
+:root {
+  --vert: #0b7a3b;
+  --vert-fonce: #075a2b;
+  --vert-clair: #e8f5ed;
+  --bg: #f6faf7;
+  --text: #17261d;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.container { width: min(960px, 92%); margin-inline: auto; }
+
+.header { background: #fff; border-bottom: 2px solid var(--vert); position: sticky; top: 0; z-index: 10; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+.nav a { margin-left: 16px; text-decoration: none; color: var(--text); font-weight: 500; }
+.brand { display: flex; align-items: center; gap: 10px; margin-left: 0 !important; color: var(--vert) !important; font-weight: 800 !important; font-size: 1.25rem; }
+.logo-img { height: 36px; width: auto; }
+
+.hero { background: linear-gradient(135deg, var(--vert), var(--vert-fonce)); color: #fff; padding: 56px 0; text-align: center; }
+.hero h1 { font-size: clamp(1.4rem, 4.5vw, 2.3rem); margin: 14px 0 10px; line-height: 1.25; }
+.logos { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.logos img { height: 84px; width: auto; background: #fff; border-radius: 50%; padding: 6px; }
+
+.btn { display: inline-block; background: var(--vert); color: #fff; border: 0; padding: 12px 26px; border-radius: var(--radius); font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--vert-fonce); }
+.btn-light { background: #fff; color: var(--vert); margin-top: 8px; }
+.btn-light:hover { background: var(--vert-clair); }
+
+.section { padding: 44px 0; }
+h2 { color: var(--vert-fonce); margin-top: 0; }
+
+form { display: grid; gap: 14px; background: #fff; padding: 22px; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,.07); max-width: 640px; }
+form.inline { grid-template-columns: 1fr auto; padding: 14px; }
+.row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+label { display: grid; gap: 6px; font-weight: 500; }
+input, select { padding: 11px 12px; border: 1px solid #bfd3c6; border-radius: 8px; font: inherit; width: 100%; background: #fff; }
+input:focus, select:focus { outline: 2px solid var(--vert); border-color: transparent; }
+
+fieldset { border: 1px solid #bfd3c6; border-radius: 8px; padding: 10px 14px 14px; margin: 0; }
+legend { font-weight: 600; padding: 0 6px; }
+.moyens { display: flex; gap: 10px; flex-wrap: wrap; }
+.moyens label { display: flex; align-items: center; gap: 8px; border: 1px solid #bfd3c6; border-radius: 8px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.moyens input { width: auto; accent-color: var(--vert); }
+.moyens label:has(input:checked) { background: var(--vert-clair); border-color: var(--vert); }
+
+.pay-info { background: var(--vert-clair); border-radius: 8px; padding: 12px 14px; text-align: center; }
+.pay-info p { margin: 0 0 8px; }
+.pay-info img { max-width: 200px; width: 100%; border-radius: 8px; background: #fff; padding: 6px; }
+
+#form-status, #hist-status { min-height: 1.4em; margin: 0; }
+.ok { color: #1a7f37; }
+.err { color: #c62828; }
+
+.recu { margin-top: 20px; max-width: 640px; background: #fff; border: 2px dashed var(--vert); border-radius: var(--radius); padding: 22px; text-align: center; }
+.recu img { width: 220px; max-width: 70%; }
+.petit { font-size: .85rem; color: #4d6356; }
+
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e1ece5; white-space: nowrap; }
+th { background: var(--vert); color: #fff; }
+.badge { padding: 3px 10px; border-radius: 99px; font-size: .85rem; font-weight: 600; }
+.badge.valide { background: #d5f0dd; color: #14602f; }
+.badge.en_attente { background: #fff0c9; color: #7a5a00; }
+.badge.rejete { background: #fbdcdc; color: #9b1c1c; }
+
+.footer { background: var(--vert-fonce); color: #fff; padding: 22px 0; text-align: center; font-size: .9rem; }
+
+@media print {
+  .header, .hero, #historique, .footer, form, .recu .btn { display: none !important; }
+  .recu { border: 0; }
+}
+
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#accueil" class="brand">
+        <img src="logo-aeertt.png" alt="" class="logo-img" onerror="this.remove()">
+        <span>AEERTT</span>
+      </a>
+      <nav>
+        <a href="#payer">Payer</a>
+        <a href="#historique">Mon historique</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="container">
+        <div class="logos">
+          <img src="logo-aeertt.png" alt="Logo AEERTT" onerror="this.remove()">
+          <img src="logo-doomu-tambacounda.png" alt="Logo Doomu Tambacounda 45°" onerror="this.remove()">
+        </div>
+        <h1>Élèves et Étudiants Ressortissants de Tambacounda à Thiès</h1>
+        <p>Payez votre cotisation mensuelle en ligne et recevez un reçu avec QR code.</p>
+        <a class="btn btn-light" href="#payer">Payer ma cotisation</a>
+      </div>
+    </section>
+
+    <section id="payer" class="container section">
+      <h2>Payer ma cotisation</h2>
+      <form id="pay-form" novalidate>
+        <div class="row">
+          <label>Nom <input name="nom" required maxlength="60" autocomplete="family-name"></label>
+          <label>Prénom <input name="prenom" required maxlength="60" autocomplete="given-name"></label>
+        </div>
+        <label>Numéro de téléphone
+          <input name="telephone" type="tel" required maxlength="20" placeholder="77 123 45 67" autocomplete="tel">
+        </label>
+        <label>Établissement à Thiès
+          <input name="etablissement" required maxlength="100" placeholder="Ex. : UT, ISEP, lycée…">
+        </label>
+        <label>Région d'origine
+          <select name="region" required></select>
+        </label>
+
+        <div class="row">
+          <label>Mois payé <select name="mois" required></select></label>
+          <label>Montant (FCFA) <input name="montant" type="number" min="100" step="50" required></label>
+        </div>
+
+        <fieldset>
+          <legend>Moyen de paiement</legend>
+          <div class="moyens" id="moyens"></div>
+        </fieldset>
+
+        <div id="pay-info" class="pay-info" hidden>
+          <p id="pay-text"></p>
+          <img id="pay-qr" alt="QR code de paiement" hidden>
+        </div>
+
+        <label id="ref-label" hidden>Référence de la transaction
+          <input name="reference" maxlength="40" placeholder="Identifiant reçu par SMS">
+        </label>
+
+        <p class="petit">📱 Un SMS de confirmation sera envoyé à votre numéro de téléphone.</p>
+        <button class="btn" type="submit">Envoyer mon paiement</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="recu" class="recu" hidden>
+        <h3>Reçu de paiement</h3>
+        <p>Numéro : <strong id="recu-numero"></strong></p>
+        <p id="recu-statut">Statut : en attente de validation par le trésorier.</p>
+        <img id="recu-qr" alt="QR code du reçu">
+        <p class="petit">Conservez ce reçu : le QR code permet de vérifier votre paiement.</p>
+        <button class="btn" type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button>
+      </div>
+    </section>
+
+    <section id="historique" class="container section">
+      <h2>Mon historique de paiement</h2>
+      <form id="hist-form" class="inline">
+        <input name="telephone" type="tel" required placeholder="Votre numéro de téléphone" aria-label="Numéro de téléphone">
+        <button class="btn" type="submit">Voir</button>
+      </form>
+      <p id="hist-status" role="status"></p>
+      <div class="table-wrap">
+        <table id="hist-table" hidden>
+          <thead><tr><th>Reçu</th><th>Mois</th><th>Montant</th><th>Moyen</th><th>Statut</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> AEERTT — Amicale des Élèves et Étudiants Ressortissants de Tambacounda à Thiès</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  const CFG = window.APP_CONFIG || {};
+  const API = CFG.API_URL || '';
+  const REGIONS = ['Dakar', 'Diourbel', 'Fatick', 'Kaffrine', 'Kaolack', 'Kédougou', 'Kolda', 'Louga', 'Matam', 'Saint-Louis', 'Sédhiou', 'Tambacounda', 'Thiès', 'Ziguinchor', 'Autre'];
+  const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+  const STATUTS = { valide: 'Validé', en_attente: 'En attente', rejete: 'Rejeté' };
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('pay-form');
+  const status = $('form-status');
+
+  const option = (value, label, extra) => {
+    const o = document.createElement('option');
+    o.value = value;
+    o.textContent = label;
+    if (extra) Object.assign(o, extra);
+    return o;
+  };
+
+  $('year').textContent = new Date().getFullYear();
+
+  /* Régions */
+  const regionSel = form.elements.region;
+  regionSel.append(option('', 'Choisir une région…', { disabled: true, selected: true }));
+  REGIONS.forEach((r) => regionSel.append(option(r, r)));
+
+  /* Mois de l'année scolaire (octobre → septembre) */
+  const now = new Date();
+  const debut = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
+  const moisSel = form.elements.mois;
+  for (let i = 0; i < 12; i++) {
+    const m = (9 + i) % 12;
+    const y = debut + (9 + i >= 12 ? 1 : 0);
+    const val = `${y}-${String(m + 1).padStart(2, '0')}`;
+    const courant = y === now.getFullYear() && m === now.getMonth();
+    moisSel.append(option(val, `${MOIS[m]} ${y}`, { selected: courant }));
+  }
+
+  /* Montant par défaut */
+  if (CFG.MONTANT_MENSUEL) form.elements.montant.value = CFG.MONTANT_MENSUEL;
+
+  /* Moyens de paiement */
+  const moyensBox = $('moyens');
+  const paiement = CFG.PAIEMENT || {};
+  Object.keys(paiement).forEach((nom, i) => {
+    const l = document.createElement('label');
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = 'moyen';
+    r.value = nom;
+    r.required = true;
+    if (i === 0) r.checked = true;
+    l.append(r, document.createTextNode(paiement[nom].label || nom));
+    moyensBox.append(l);
+  });
+
+  function majMoyen() {
+    const nom = (form.elements.moyen && form.elements.moyen.value) || '';
+    const cfg = paiement[nom];
+    const info = $('pay-info');
+    const qr = $('pay-qr');
+    if (!cfg) { info.hidden = true; return; }
+    info.hidden = false;
+    $('pay-text').textContent = cfg.numero
+      ? `Envoyez le montant au ${cfg.numero} (${cfg.titulaire}), ou scannez le QR code, puis saisissez la référence reçue par SMS.`
+      : cfg.info;
+    if (cfg.qr) {
+      qr.hidden = false;
+      qr.src = cfg.qr;
+      qr.onerror = () => { qr.hidden = true; };
+    } else {
+      qr.hidden = true;
+    }
+    const enLigne = Boolean(cfg.paytech);
+    const besoinRef = nom !== 'Espèces' && !enLigne;
+    $('ref-label').hidden = !besoinRef;
+    form.elements.reference.required = besoinRef;
+    form.querySelector('button[type=submit]').textContent = enLigne ? 'Payer en ligne' : 'Envoyer mon paiement';
+  }
+  moyensBox.addEventListener('change', majMoyen);
+  majMoyen();
+
+  /* Masquer PayTech si le serveur ne l'a pas configuré */
+  fetch(API + '/api/config')
+    .then((r) => r.json())
+    .then((c) => {
+      if (c.paytech) return;
+      const radio = moyensBox.querySelector('input[value="PayTech"]');
+      if (!radio) return;
+      const etaitCoche = radio.checked;
+      radio.closest('label').remove();
+      if (etaitCoche) {
+        const premier = moyensBox.querySelector('input');
+        if (premier) premier.checked = true;
+      }
+      majMoyen();
+    })
+    .catch(() => { /* serveur injoignable : on laisse l'affichage tel quel */ });
+
+  /* Envoi du paiement */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    status.className = '';
+    status.textContent = 'Envoi en cours…';
+    $('recu').hidden = true;
+
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      const res = await fetch(API + '/api/paiements', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Erreur');
+
+      // Paiement en ligne : redirection vers la page sécurisée de PayTech
+      if (json.redirect_url) {
+        if (!/^https:\/\//.test(json.redirect_url)) throw new Error('Adresse de paiement invalide.');
+        status.className = 'ok';
+        status.textContent = json.message;
+        window.location.href = json.redirect_url;
+        return;
+      }
+
+      status.className = 'ok';
+      status.textContent = json.message;
+      $('recu-numero').textContent = json.numero;
+      $('recu-qr').src = json.qr;
+      $('recu').hidden = false;
+      $('recu').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.elements.reference.value = '';
+    } catch (err) {
+      status.className = 'err';
+      status.textContent = err.message || "Impossible d'envoyer le paiement.";
+    }
+  });
+
+  /* Historique */
+  const histForm = $('hist-form');
+  const histTable = $('hist-table');
+  histForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const hs = $('hist-status');
+    hs.className = '';
+    hs.textContent = 'Recherche…';
+    histTable.hidden = true;
+    try {
+      const tel = encodeURIComponent(histForm.elements.telephone.value);
+      const res = await fetch(`${API}/api/historique?telephone=${tel}`);
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Erreur');
+      const tbody = histTable.tBodies[0];
+      tbody.replaceChildren();
+      if (!json.paiements.length) {
+        hs.textContent = 'Aucun paiement trouvé pour ce numéro.';
+        return;
+      }
+      json.paiements.forEach((p) => {
+        const tr = tbody.insertRow();
+        [p.numero, p.mois, `${p.montant.toLocaleString('fr-FR')} FCFA`, p.moyen].forEach((v) => {
+          tr.insertCell().textContent = v;
+        });
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + p.statut;
+        badge.textContent = STATUTS[p.statut] || p.statut;
+        tr.insertCell().append(badge);
+      });
+      histTable.hidden = false;
+      hs.className = 'ok';
+      hs.textContent = `Total validé : ${json.totalValide.toLocaleString('fr-FR')} FCFA`;
+    } catch (err) {
+      hs.className = 'err';
+      hs.textContent = err.message || 'Impossible de charger l’historique.';
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

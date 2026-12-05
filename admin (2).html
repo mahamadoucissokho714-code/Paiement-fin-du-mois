@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administration — AEERTT</title>
+  <style>
+:root {
+  --vert: #0b7a3b;
+  --vert-fonce: #075a2b;
+  --vert-clair: #e8f5ed;
+  --bg: #f6faf7;
+  --text: #17261d;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.container { width: min(960px, 92%); margin-inline: auto; }
+
+.header { background: #fff; border-bottom: 2px solid var(--vert); position: sticky; top: 0; z-index: 10; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+.nav a { margin-left: 16px; text-decoration: none; color: var(--text); font-weight: 500; }
+.brand { display: flex; align-items: center; gap: 10px; margin-left: 0 !important; color: var(--vert) !important; font-weight: 800 !important; font-size: 1.25rem; }
+.logo-img { height: 36px; width: auto; }
+
+.hero { background: linear-gradient(135deg, var(--vert), var(--vert-fonce)); color: #fff; padding: 56px 0; text-align: center; }
+.hero h1 { font-size: clamp(1.4rem, 4.5vw, 2.3rem); margin: 14px 0 10px; line-height: 1.25; }
+.logos { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.logos img { height: 84px; width: auto; background: #fff; border-radius: 50%; padding: 6px; }
+
+.btn { display: inline-block; background: var(--vert); color: #fff; border: 0; padding: 12px 26px; border-radius: var(--radius); font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--vert-fonce); }
+.btn-light { background: #fff; color: var(--vert); margin-top: 8px; }
+.btn-light:hover { background: var(--vert-clair); }
+
+.section { padding: 44px 0; }
+h2 { color: var(--vert-fonce); margin-top: 0; }
+
+form { display: grid; gap: 14px; background: #fff; padding: 22px; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,.07); max-width: 640px; }
+form.inline { grid-template-columns: 1fr auto; padding: 14px; }
+.row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+label { display: grid; gap: 6px; font-weight: 500; }
+input, select { padding: 11px 12px; border: 1px solid #bfd3c6; border-radius: 8px; font: inherit; width: 100%; background: #fff; }
+input:focus, select:focus { outline: 2px solid var(--vert); border-color: transparent; }
+
+fieldset { border: 1px solid #bfd3c6; border-radius: 8px; padding: 10px 14px 14px; margin: 0; }
+legend { font-weight: 600; padding: 0 6px; }
+.moyens { display: flex; gap: 10px; flex-wrap: wrap; }
+.moyens label { display: flex; align-items: center; gap: 8px; border: 1px solid #bfd3c6; border-radius: 8px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.moyens input { width: auto; accent-color: var(--vert); }
+.moyens label:has(input:checked) { background: var(--vert-clair); border-color: var(--vert); }
+
+.pay-info { background: var(--vert-clair); border-radius: 8px; padding: 12px 14px; text-align: center; }
+.pay-info p { margin: 0 0 8px; }
+.pay-info img { max-width: 200px; width: 100%; border-radius: 8px; background: #fff; padding: 6px; }
+
+#form-status, #hist-status { min-height: 1.4em; margin: 0; }
+.ok { color: #1a7f37; }
+.err { color: #c62828; }
+
+.recu { margin-top: 20px; max-width: 640px; background: #fff; border: 2px dashed var(--vert); border-radius: var(--radius); padding: 22px; text-align: center; }
+.recu img { width: 220px; max-width: 70%; }
+.petit { font-size: .85rem; color: #4d6356; }
+
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e1ece5; white-space: nowrap; }
+th { background: var(--vert); color: #fff; }
+.badge { padding: 3px 10px; border-radius: 99px; font-size: .85rem; font-weight: 600; }
+.badge.valide { background: #d5f0dd; color: #14602f; }
+.badge.en_attente { background: #fff0c9; color: #7a5a00; }
+.badge.rejete { background: #fbdcdc; color: #9b1c1c; }
+
+.footer { background: var(--vert-fonce); color: #fff; padding: 22px 0; text-align: center; font-size: .9rem; }
+
+@media print {
+  .header, .hero, #historique, .footer, form, .recu .btn { display: none !important; }
+  .recu { border: 0; }
+}
+
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="brand"><span>AEERTT · Trésorerie</span></a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <form id="login" class="inline">
+      <input type="password" name="token" placeholder="Jeton d'administration" required autocomplete="off">
+      <button class="btn" type="submit">Se connecter</button>
+    </form>
+    <p id="msg" role="status"></p>
+
+    <div id="panel" hidden>
+      <h2>Statistiques</h2>
+      <div id="stats"></div>
+
+      <h2>Paiements</h2>
+      <p><button class="btn" id="export" type="button">Exporter en CSV</button></p>
+      <div class="table-wrap">
+        <table id="table">
+          <thead><tr><th>Reçu</th><th>Nom</th><th>Téléphone</th><th>Établissement</th><th>Mois</th><th>Montant</th><th>Moyen</th><th>Réf.</th><th>Statut</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h2>Retards (mois en cours)</h2>
+      <ul id="retards"></ul>
+      <p><button class="btn" id="rappels" type="button">Envoyer un rappel SMS aux retards</button></p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  const API = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || '';
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n.toLocaleString('fr-FR') + ' FCFA';
+  const STATUTS = { valide: 'Validé', en_attente: 'En attente', rejete: 'Rejeté' };
+  let token = '';
+
+  async function api(path, options = {}) {
+    const res = await fetch(API + path, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': token, ...(options.headers || {}) },
+    });
+    if (!res.ok) {
+      let msg = 'Erreur';
+      try { msg = (await res.json()).error || msg; } catch (e) { /* ignore */ }
+      throw new Error(msg);
+    }
+    return res;
+  }
+
+  function stat(label, valeur) {
+    const p = document.createElement('p');
+    const b = document.createElement('strong');
+    b.textContent = label + ' : ';
+    p.append(b, document.createTextNode(valeur));
+    return p;
+  }
+
+  async function charger() {
+    const stats = await (await api('/api/admin/stats')).json();
+    const box = $('stats');
+    box.replaceChildren(
+      stat('Total validé', fmt(stats.totalValide)),
+      stat('Paiements en attente', String(stats.enAttente)),
+      stat('Étudiants enregistrés', String(stats.nbMembres)),
+      stat('Par moyen', Object.entries(stats.parMoyen).map(([k, v]) => `${k} ${fmt(v)}`).join(' · ') || '—'),
+      stat('Par mois', Object.entries(stats.parMois).sort().map(([k, v]) => `${k} ${fmt(v)}`).join(' · ') || '—')
+    );
+
+    const ul = $('retards');
+    ul.replaceChildren();
+    if (!stats.retards.length) ul.append(Object.assign(document.createElement('li'), { textContent: 'Aucun retard.' }));
+    stats.retards.forEach((r) => {
+      ul.append(Object.assign(document.createElement('li'), { textContent: `${r.nom} — ${r.telephone}` }));
+    });
+
+    const { paiements } = await (await api('/api/admin/paiements')).json();
+    const tbody = $('table').tBodies[0];
+    tbody.replaceChildren();
+    paiements.forEach((p) => {
+      const tr = tbody.insertRow();
+      [p.numero, `${p.prenom} ${p.nom}`, p.telephone, p.etablissement, p.mois, fmt(p.montant), p.moyen + (p.methodePaytech ? ' / ' + p.methodePaytech : ''), (p.reference || '—') + (p.note ? ' ⚠ ' + p.note : '')].forEach((v) => {
+        tr.insertCell().textContent = v;
+      });
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + p.statut;
+      badge.textContent = STATUTS[p.statut];
+      tr.insertCell().append(badge);
+
+      const actions = tr.insertCell();
+      [['valide', 'Valider'], ['rejete', 'Rejeter']].forEach(([statut, label]) => {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.style.cssText = 'padding:5px 10px;margin-right:6px;font-size:.85rem';
+        b.textContent = label;
+        b.disabled = p.statut === statut;
+        b.addEventListener('click', async () => {
+          try {
+            await api(`/api/admin/paiements/${encodeURIComponent(p.numero)}/statut`, {
+              method: 'POST',
+              body: JSON.stringify({ statut }),
+            });
+            charger();
+          } catch (err) { $('msg').className = 'err'; $('msg').textContent = err.message; }
+        });
+        actions.append(b);
+      });
+    });
+  }
+
+  $('login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    token = e.target.elements.token.value;
+    $('msg').className = '';
+    $('msg').textContent = 'Connexion…';
+    try {
+      await charger();
+      $('msg').textContent = '';
+      $('panel').hidden = false;
+      $('login').hidden = true;
+    } catch (err) {
+      $('msg').className = 'err';
+      $('msg').textContent = err.message;
+    }
+  });
+
+  $('rappels').addEventListener('click', async () => {
+    if (!confirm('Envoyer un SMS de rappel à tous les étudiants en retard ce mois-ci ?')) return;
+    const msg = $('msg');
+    msg.className = '';
+    msg.textContent = 'Envoi des rappels…';
+    try {
+      const r = await (await api('/api/admin/rappels', { method: 'POST', body: '{}' })).json();
+      msg.className = 'ok';
+      msg.textContent = `${r.envoyes} SMS envoyé(s) sur ${r.cibles} étudiant(s) en retard.`;
+    } catch (err) {
+      msg.className = 'err';
+      msg.textContent = err.message;
+    }
+  });
+
+  $('export').addEventListener('click', async () => {
+    try {
+      const blob = await (await api('/api/admin/export.csv')).blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'paiements-aeertt.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch (err) { $('msg').className = 'err'; $('msg').textContent = err.message; }
+  });
+})();
+
+</script>
+</body>
+</html>
