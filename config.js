@@ -3,7 +3,7 @@ window.APP_CONFIG = {
   // Adresse de l'API.
   // - Docker + Nginx (même domaine) : laisser ''.
   // - GitHub Pages : URL du serveur API, ex. 'https://api.mon-domaine.com' (sans "/" final).
-  API_URL: '',
+  API_URL: 'https://serveur-aeertt.onrender.com',
 
   // Cotisation mensuelle proposée par défaut (FCFA) — à fixer par le bureau.
   MONTANT_MENSUEL: 1000,
