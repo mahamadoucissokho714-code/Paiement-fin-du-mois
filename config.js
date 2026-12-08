@@ -6,7 +6,7 @@ window.APP_CONFIG = {
   API_URL: 'https://serveur-aeertt.onrender.com',
 
   // Cotisation mensuelle proposée par défaut (FCFA) — à fixer par le bureau.
-  MONTANT_MENSUEL: 1000,
+  MONTANT_MENSUEL: 10000,
 
   // Coordonnées de paiement de l'association — À REMPLACER par les vrais numéros.
   // Déposer les QR codes (images) à la racine du dépôt GitHub, avec ces noms de fichiers.
