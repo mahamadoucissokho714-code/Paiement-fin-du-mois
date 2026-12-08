@@ -17,8 +17,8 @@ window.APP_CONFIG = {
       label: 'Paiement en ligne (Wave, Orange Money, carte)',
       info: 'Vous serez redirigé vers la page sécurisée PayTech pour payer. Votre paiement est validé automatiquement.',
     },
-    'Wave': { numero: '77 000 00 00', titulaire: 'AEERTT', qr: 'qr-wave.png' },
-    'Orange Money': { numero: '77 000 00 00', titulaire: 'AEERTT', qr: 'qr-orange-money.png' },
+    'Wave': { numero: '78 288 86 43', titulaire: 'AEERTT', qr: 'qr-wave.png' },
+    'Orange Money': { numero: '78 288 86 43', titulaire: 'AEERTT', qr: 'qr-orange-money.png' },
     'Espèces': { info: 'À remettre au trésorier de l’amicale, qui validera votre paiement.' },
   },
 };
