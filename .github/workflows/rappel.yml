@@ -1,0 +1,27 @@
+name: Rappel de fin de mois
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # tous les jours à 9 h (heure du Sénégal = UTC)
+  workflow_dispatch:       # lancement manuel depuis l'onglet Actions
+    inputs:
+      forcer:
+        description: 'Envoyer le rappel maintenant, même hors des derniers jours du mois (test)'
+        type: boolean
+        default: false
+
+jobs:
+  rappel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Demander au serveur d'envoyer les rappels
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          FORCER: ${{ inputs.forcer }}
+        run: |
+          URL="https://serveur-aeertt.onrender.com/api/cron/rappel"
+          if [ "$FORCER" = "true" ]; then URL="$URL?force=1"; fi
+          # Le serveur gratuit peut dormir : jusqu'à 90 s par essai, 4 essais
+          curl --fail --silent --show-error --max-time 90 --retry 3 --retry-delay 20 --retry-all-errors \
+            -X POST -H "x-admin-token: ${ADMIN_TOKEN}" "$URL"
+          echo
