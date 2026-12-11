@@ -16,9 +16,12 @@ window.APP_CONFIG = {
       paytech: true,
       label: 'Paiement en ligne (Wave, Orange Money, carte)',
       info: 'Vous serez redirigé vers la page sécurisée PayTech pour payer. Votre paiement est validé automatiquement.',
-     },
-    'SasPay': { numero: '78 288 86 43', titulaire: 'AEERTT', qr: 'qr-saspay.png' },
+         },
+    'SasPay': { info: '…', lien: 'https://…' },
     'Orange Money': { numero: '78 288 86 43', titulaire: 'AEERTT', qr: 'qr-orange-money.png' },
-    'Espèces': { info: 'À remettre au trésorier de l’amicale, qui validera votre paiement.' },   
+    'Espèces': { info: 'À remettre au trésorier de l’amicale, qui validera votre paiement.' },
+    
+  
+    
 
    
