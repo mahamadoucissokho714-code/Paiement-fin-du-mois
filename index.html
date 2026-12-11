@@ -261,7 +261,16 @@ th { background: var(--vert); color: #fff; }
     info.hidden = false;
     $('pay-text').textContent = cfg.numero
       ? `Envoyez le montant au ${cfg.numero} (${cfg.titulaire}), ou scannez le QR code, puis saisissez la référence reçue par SMS.`
-      : cfg.info;
+      : cfg.info;    if (cfg.lien && /^https:\/\//.test(cfg.lien)) {
+      const a = document.createElement('a');
+      a.href = cfg.lien;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'btn';
+      a.style.cssText = 'display:inline-block;margin-top:10px;text-decoration:none';
+      a.textContent = '💳 Payer sur ' + nom;
+      $('pay-text').append(document.createElement('br'), a);
+    }
     if (cfg.qr) {
       qr.hidden = false;
       qr.src = cfg.qr;
