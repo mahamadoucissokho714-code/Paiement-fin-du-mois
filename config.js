@@ -14,15 +14,22 @@ window.APP_CONFIG = {
       label: 'Paiement en ligne (Wave, Orange Money, carte)',
       info: 'Vous serez redirigé vers la page sécurisée PayTech pour payer. Votre paiement est validé automatiquement.',
     },
+    // Paiement automatique SasPay (Wave, Orange Money, carte) : le membre est redirigé vers la page SasPay,
+    // et son paiement est validé tout seul. Aucune clé secrète ici : elle reste dans Render.
     'SasPay': {
-      info: 'Payez votre cotisation sur la page sécurisée SasPay, puis saisissez ci-dessous la référence de la transaction.',
-      lien: 'sk_live_fhHG1tabTBXSqfRMtYAmIqnO_jtVT8PRF1agKLAVL50',
+      paytech: true,
+      label: 'SasPay (Wave, Orange Money, carte)',
+      info: 'Vous serez redirigé vers la page sécurisée SasPay pour payer avec Wave, Orange Money ou carte. Votre paiement est validé automatiquement.',
     },
     'Orange Money': { numero: '78 288 86 43', titulaire: 'AEERTT', qr: 'qr-orange-money.png' },
     'Espèces': { info: 'À remettre au trésorier de l’amicale, qui validera votre paiement.' },
   },
 };
   
+    
+
+   
+
     
 
    
