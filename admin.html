@@ -208,6 +208,22 @@ th { background: var(--vert); color: #fff; }
         });
         actions.append(b);
       });
+
+      const sup = document.createElement('button');
+      sup.className = 'btn';
+      sup.style.cssText = 'padding:5px 10px;font-size:.85rem;background:#b42318';
+      sup.textContent = 'Supprimer';
+      sup.addEventListener('click', async () => {
+        const avertissement = p.statut === 'valide' ? '\n\nATTENTION : ce paiement est VALIDÉ. Sa suppression retire son montant du total.' : '';
+        if (!confirm(`Supprimer définitivement le paiement ${p.numero} (${p.prenom} ${p.nom}, ${fmt(p.montant)}) ?\nCette action est irréversible.${avertissement}`)) return;
+        try {
+          await api(`/api/admin/paiements/${encodeURIComponent(p.numero)}/supprimer`, { method: 'POST' });
+          $('msg').className = 'ok';
+          $('msg').textContent = `Paiement ${p.numero} supprimé.`;
+          charger();
+        } catch (err) { $('msg').className = 'err'; $('msg').textContent = err.message; }
+      });
+      actions.append(sup);
     });
   }
 
